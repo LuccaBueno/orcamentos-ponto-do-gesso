@@ -26,12 +26,12 @@
 
 ## Pronto quando
 
-Publicar v0.9.0 e configurar a pasta extra de backup na loja. — **aguardando teste do Lucca** (sem tag nem release nesta sessão; a pasta extra é configurada no PC da loja).
+Publicar v0.9.0 e configurar a pasta extra de backup na loja. — app validado no uso real na loja (Windows 7, desde 18/11/2026); pasta extra de backup **não testada**.
 
 ## Observações
 
 
-- Fase concluída no código em 07/11/2026, sem tag nem release. Falta no PC da loja: escolher a pasta extra de backup (pendrive ou HD) e testar uma restauração de verdade — aguardando teste do Lucca.
+- Fase concluída no código em 07/11/2026, sem tag nem release. Falta no PC da loja: escolher a pasta extra de backup (pendrive ou HD) e testar uma restauração de verdade — **não testado**.
 - Tela em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Forms\FormConfiguracoes.cs`; leitura, validação e gravação em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Servicos\ConfiguracoesApp.cs`; backup em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Servicos\Backup.cs`. Testes em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\BackupTestes.cs` e `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\TelaConfiguracoesTestes.cs`.
 - **Novas chaves:** `cliente.cidade_padrao` (Pindamonhangaba) e `backup.pasta_extra` (vazia). A cidade padrão agora vale para cliente novo e para a entrega de orçamento avulso (antes era fixa no código).
 - **Nomes dos backups** (na pasta `backups` dos dados): `dados_AAAA-MM-DD_HHmm_auto.db` (automático diário), `_manual.db` (Fazer backup agora), `_copia.db` (Copiar backup para…, gravado direto na pasta escolhida) e `_antes-de-restaurar.db`. Os feitos antes de uma migração continuam sem sufixo. **Só os automáticos entram na conta dos 30**; os outros nunca são apagados pelo app. Dois no mesmo minuto ganham `-2`, `-3`…

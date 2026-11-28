@@ -44,6 +44,10 @@ namespace PontoDoGesso
                 var banco = new Banco();
                 banco.Preparar();
                 new Backup(banco).AutomaticoSeNecessario(DateTime.Now);
+
+                // Rodando pelo Visual Studio, não cria atalhos apontando para a pasta bin
+                if (!System.Diagnostics.Debugger.IsAttached)
+                    AtalhosWindows.AoAbrir(banco);
             }
             catch (Exception erro)
             {

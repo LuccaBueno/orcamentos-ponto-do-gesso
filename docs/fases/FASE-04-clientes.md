@@ -26,15 +26,15 @@
 
 ## Pronto quando
 
-Publicar v0.4.0, atualizar a loja e cadastrar 3 clientes reais de teste. — **aguardando teste do Lucca** (sem tag nem release nesta sessão; a atualização pela loja depende da Fase 2).
+Publicar v0.4.0, atualizar a loja e cadastrar 3 clientes reais de teste. — validado no uso real na loja (Windows 7, desde 18/11/2026).
 
 ## Observações
 
 - Sessão interrompida a pedido do Lucca depois dos dois primeiros itens (`Forms\FormClientes.cs` e `Forms\FormClienteEditar.cs`). O próximo item é o do telefone com DDD visível e editável.
-- Até lá, os campos Telefone e Telefone 2 de `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Forms\FormClienteEditar.cs` são texto livre, sem DDD separado e sem validação. O botão **Clientes** da tela principal ainda não foi habilitado, então as telas só são exercitadas pelos testes automáticos: aguardando teste do Lucca.
+- Até lá, os campos Telefone e Telefone 2 de `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Forms\FormClienteEditar.cs` são texto livre, sem DDD separado e sem validação. O botão **Clientes** da tela principal ainda não foi habilitado, então as telas só são exercitadas pelos testes automáticos (hoje em uso na loja).
 - Os testes agora gravam em `C:\dev\orcamentos-ponto-do-gesso\.tmp\`, e `PONTODOGESSO_DADOS` troca a pasta de dados (`C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Servicos\Caminhos.cs`).
 - Telefone: decidido gravar **só os dígitos** (DDD + número, ex.: `12992445402`); a formatação `(12) 99244-5402` é feita na exibição. Regras em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Servicos\Telefone.cs` e o campo em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Controles\CampoTelefone.cs`. Número vazio = sem telefone (o DDD é ignorado). DDD ou número inválido **impede o salvamento** com o aviso, em vez de só avisar e gravar. Telefone antigo, gravado sem DDD, aparece com o DDD padrão ao abrir a edição.
 - Duplicado: compara o nome sem acento e sem maiúsculas (igual, não parecido) e qualquer um dos dois telefones, incluindo clientes inativos. Mostra até 5 clientes parecidos e pergunta "Salvar mesmo assim?" (o padrão é Não).
 - Não há botão nem método de exclusão de clientes: `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Dados\ClienteRepositorio.cs` só tem `DefinirAtivo`.
 - Os testes da lista ficam em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\BuscaTestes.cs`, `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\TelaClientesTestes.cs` e `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\TelefoneTestes.cs`.
-- Fase concluída no código em 07/11/2026, sem tag nem release. Falta o Lucca abrir o app, cadastrar 3 clientes reais e conferir: aguardando teste do Lucca.
+- Fase concluída no código em 07/11/2026, sem tag nem release. Falta o Lucca abrir o app, cadastrar 3 clientes reais e conferir: validado no uso real na loja (Windows 7, desde 18/11/2026).

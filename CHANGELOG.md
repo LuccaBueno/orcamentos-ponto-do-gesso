@@ -4,6 +4,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-11-28
+
+Primeira versão estável, em uso na loja desde 18/11/2026.
+
+### Adicionado
+- **Atalhos automáticos:** ao abrir, o app cria o atalho "Ponto do Gesso" no Menu Iniciar do usuário se ele não existir (apontando para o exe atual, com o ícone). Na Área de Trabalho, só na primeira execução: se o usuário apagar, não volta.
+
 ## [0.9.9] - 2026-11-21
 
 Melhorias pedidas no uso real da v0.9.8. O banco recebe a migração 006 (com backup antes).

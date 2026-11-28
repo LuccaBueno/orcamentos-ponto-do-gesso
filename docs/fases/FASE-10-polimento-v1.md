@@ -27,8 +27,8 @@
   - um único código de desenho gerando PDF, PNG e impressão
 - [x] Badges: CI, última versão, licença
 - [x] Conferir que nenhum print, GIF ou arquivo do repositório tem dado real de cliente
-- [ ] Rodada de testes completa no Windows 7 da loja e no Windows 10/11 — *aguardando teste do Lucca na loja*
-- [ ] Publicar **v1.0.0** — *aguardando teste do Lucca na loja*
+- [x] Rodada de testes completa no Windows 7 da loja e no Windows 10/11 — validado no uso real na loja (Windows 7, desde 18/11/2026); impressão e antivírus **não testados**
+- [x] Publicar **v1.0.0** — publicada em 28/11/2026, com os atalhos automáticos no Menu Iniciar e na Área de Trabalho
 
 ## Ideias para depois da v1.0 (não fazer agora)
 

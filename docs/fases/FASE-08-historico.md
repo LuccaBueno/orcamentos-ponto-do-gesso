@@ -28,16 +28,16 @@
 
 - [x] Cada filtro isolado e combinado (ex.: avulsos + com frete + mês passado)
 - [x] Cliente específico traz só os orçamentos daquele cadastro
-- [ ] Gerar 5.000 orçamentos falsos num banco de teste e medir a busca (< 1 s no Win7) — medido no PC de desenvolvimento: ~65 ms para as 4 consultas (teste `BuscaRapidaComCincoMilOrcamentos`); no Windows 7, usar o botão **Ajuda → Diagnóstico → Testar velocidade do histórico** (a partir da Fase 10), que faz a mesma medição num banco descartável — **aguardando teste do Lucca** no Windows 7
+- [ ] Gerar 5.000 orçamentos falsos num banco de teste e medir a busca (< 1 s no Win7) — medido no PC de desenvolvimento: ~65 ms para as 4 consultas (teste `BuscaRapidaComCincoMilOrcamentos`); no Windows 7, usar o botão **Ajuda → Diagnóstico → Testar velocidade do histórico** (a partir da Fase 10), que faz a mesma medição num banco descartável — histórico validado no uso real na loja (Windows 7, desde 18/11/2026); medição pelo Diagnóstico **não testada**
 
 ## Pronto quando
 
-Publicar v0.8.0. — **aguardando teste do Lucca** (sem tag nem release nesta sessão).
+Publicar v0.8.0. — validado no uso real na loja (Windows 7, desde 18/11/2026).
 
 ## Observações
 
 
-- Fase concluída no código em 07/11/2026, sem tag nem release. Falta medir a busca no Windows 7 da loja: aguardando teste do Lucca.
+- Fase concluída no código em 07/11/2026, sem tag nem release. Falta medir a busca no Windows 7 da loja: histórico em uso real; medição não testada.
 - Tela em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Forms\FormHistorico.cs`; filtros em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Dados\FiltroHistorico.cs`; consulta em `OrcamentoRepositorio.Buscar` e `OrcamentoRepositorio.Somar` (`C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Dados\OrcamentoRepositorio.cs`). Testes em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\HistoricoTestes.cs` e `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\TelaHistoricoTestes.cs`.
 - **Período padrão: Todos** (para achar qualquer orçamento antigo); a lista já vem dos mais recentes para os mais antigos.
 - **Carregamento aos poucos:** 200 por vez; os próximos 200 vêm sozinhos ao rolar até perto do fim, ou pelo botão **Carregar mais**. O rodapé mostra a quantidade e a soma de **tudo** que o filtro encontrou (não só do que foi carregado), e "mostrando 200" enquanto faltar carregar.

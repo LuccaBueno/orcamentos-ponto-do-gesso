@@ -22,7 +22,7 @@
 
 ## Pronto quando
 
-Publicar v0.5.0 e cadastrar a lista real de produtos da loja pelo app. — **aguardando teste do Lucca** (sem tag nem release nesta sessão).
+Publicar v0.5.0 e cadastrar a lista real de produtos da loja pelo app. — validado no uso real na loja (Windows 7, desde 18/11/2026).
 
 ## Observações
 
@@ -32,4 +32,4 @@ Publicar v0.5.0 e cadastrar a lista real de produtos da loja pelo app. — **agu
 - Preço vazio não é aceito no cadastro (aviso "Informe o preço (pode ser 0,00)"), para não gravar produto com preço zero por esquecimento.
 - Os itens de tela foram feitos e testados juntos num commit só, porque a lista depende da edição e do reajuste para compilar.
 - Testes em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\TelaProdutosTestes.cs` e `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso.Testes\CampoMoedaTestes.cs`.
-- Fase concluída no código em 07/11/2026, sem tag nem release. Falta o Lucca cadastrar a lista real de produtos e conferir o reajuste: aguardando teste do Lucca.
+- Fase concluída no código em 07/11/2026, sem tag nem release. Falta o Lucca cadastrar a lista real de produtos e conferir o reajuste: validado no uso real na loja (Windows 7, desde 18/11/2026).

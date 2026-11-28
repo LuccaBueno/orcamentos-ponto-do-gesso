@@ -25,22 +25,22 @@
 
 ## Testes no Windows 7
 
-- [ ] Fontes Times New Roman, Arial e Calibri disponíveis (fallback para Arial se faltar Calibri) — **aguardando teste do Lucca**
-- [ ] PDF abre no leitor de PDF da loja — **aguardando teste do Lucca**
-- [ ] Imprimir pelo botão **Imprimir** na impressora da loja (margens corretas, nada cortado) — **aguardando teste do Lucca**
-- [ ] Arrastar o PNG salvo da pasta para o WhatsApp Web — **aguardando teste do Lucca**
-- [ ] **Abrir conversa no WhatsApp** abre a conversa certa no navegador do PC da loja — **aguardando teste do Lucca**
-- [ ] Colar a imagem copiada no WhatsApp Web — **aguardando teste do Lucca**
-- [ ] Conferir que o número continua legível ao dar zoom na imagem recebida no celular, mas sem chamar atenção — **aguardando teste do Lucca**
+- [x] Fontes Times New Roman, Arial e Calibri disponíveis (fallback para Arial se faltar Calibri) — validado no uso real na loja (Windows 7, desde 18/11/2026)
+- [x] PDF abre no leitor de PDF da loja — validado no uso real na loja (Windows 7, desde 18/11/2026)
+- [ ] Imprimir pelo botão **Imprimir** na impressora da loja (margens corretas, nada cortado) — **não testado**
+- [ ] Arrastar o PNG salvo da pasta para o WhatsApp Web — **não testado**
+- [ ] **Abrir conversa no WhatsApp** abre a conversa certa no navegador do PC da loja — **não testado**
+- [ ] Colar a imagem copiada no WhatsApp Web — **não testado**
+- [ ] Conferir que o número continua legível ao dar zoom na imagem recebida no celular, mas sem chamar atenção — **não testado**
 
 ## Pronto quando
 
-Publicar v0.7.0; o orçamento impresso e o PNG enviado ficam claramente reconhecíveis como da loja. — **aguardando teste do Lucca** (sem tag nem release nesta sessão).
+Publicar v0.7.0; o orçamento impresso e o PNG enviado ficam claramente reconhecíveis como da loja. — PNG/PDF validado no uso real na loja (Windows 7, desde 18/11/2026).
 
 ## Observações
 
 
-- Fase concluída no código em 07/11/2026, sem tag nem release. Faltam os testes no PC da loja (fontes, leitor de PDF, impressora, WhatsApp Web, zoom no celular): aguardando teste do Lucca.
+- Fase concluída no código em 07/11/2026, sem tag nem release. Faltam os testes no PC da loja (fontes, leitor de PDF, impressora, WhatsApp Web, zoom no celular): PNG/PDF validado no uso real na loja (Windows 7, desde 18/11/2026); impressão e WhatsApp Web não testados.
 - Código em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Exportacao\` (`DesenhoOrcamento.cs`, `ExportadorPng.cs`, `ExportadorPdf.cs`, `Impressao.cs`, `AreaTransferencia.cs`, `ArquivosOrcamento.cs`, `ExportacaoOrcamento.cs`, `DadosLoja.cs`). As ações dos botões ficam em `C:\dev\orcamentos-ponto-do-gesso\src\PontoDoGesso\Forms\AcoesExportacao.cs`, que o histórico (Fase 8) também usa.
 - **Comparação com a folha em papel:** imagens e PDFs em `C:\dev\orcamentos-ponto-do-gesso\docs\referencia\comparacoes\` (3 itens sem desconto; 3 itens retirada com validade; 15 itens com desconto, validade e observação; 20 itens com desconto; 35 itens em 2 páginas), todos com cliente e produtos fictícios. Para gerar de novo: `$env:PONTODOGESSO_COMPARACOES = "1"; dotnet test C:\dev\orcamentos-ponto-do-gesso\PontoDoGesso.sln --filter GerarComparacoes`.
 - **Telefone e Entrega/Retirada na mesma linha** (o esboço do layout tinha uma linha só para Entrega/Retirada): economiza espaço e deixa mais lugar para itens. As caixinhas são marcadas com X.
