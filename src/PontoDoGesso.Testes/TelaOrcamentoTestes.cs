@@ -690,6 +690,70 @@ namespace PontoDoGesso.Testes
             Assert.Equal("Mudou a observação", salvo.Observacoes);
         }
 
+        private Orcamento SalvoEEnviado()
+        {
+            var orcamento = new Orcamento { Data = new DateTime(2026, 11, 2), ValidadeDias = 7, CliNome = "Maria" };
+            orcamento.Itens.Add(new ItemOrcamento { Quantidade = 1, Descricao = "Placa", UnitarioCentavos = 1000 });
+            _orcamentos.Salvar(orcamento);
+            _orcamentos.MarcarEnviado(orcamento);
+            return _orcamentos.ObterPorId(orcamento.Id);
+        }
+
+        [Fact]
+        public void VersaoNovaFicaComADataDeHojeEAAntigaMantemADela()
+        {
+            var orcamento = SalvoEEnviado();
+            var hoje = new DateTime(2026, 11, 19);
+
+            Rodar(_temporario.Banco, form =>
+            {
+                form.HojeFalso = hoje;
+                Tela.Achar<TextBox>(form, "observacoes").Text = "Mudou";
+                Assert.True(form.Salvar(), form.UltimoAviso);
+                Assert.Equal("Este orçamento já foi enviado; as alterações viram a versão 0001-2, com data de hoje.", form.UltimoAviso);
+                Assert.Equal(hoje, CampoData(form).Value.Date);
+            }, orcamento: orcamento);
+
+            Assert.Equal(hoje, _orcamentos.ObterPorId(orcamento.Id).Data);
+            Assert.Equal(new DateTime(2026, 11, 2), _orcamentos.VersoesAntigas(orcamento.Id).Single().Data);
+        }
+
+        [Fact]
+        public void VersaoNovaMantemADataEscolhidaAMao()
+        {
+            var orcamento = SalvoEEnviado();
+            var escolhida = new DateTime(2026, 11, 10);
+
+            Rodar(_temporario.Banco, form =>
+            {
+                form.HojeFalso = new DateTime(2026, 11, 19);
+                CampoData(form).Value = escolhida;
+                Assert.True(form.Salvar(), form.UltimoAviso);
+                Assert.Equal("Este orçamento já foi enviado; as alterações viram a versão 0001-2.", form.UltimoAviso);
+            }, orcamento: orcamento);
+
+            Assert.Equal(escolhida, _orcamentos.ObterPorId(orcamento.Id).Data);
+        }
+
+        [Fact]
+        public void SalvarSemAlteracoesNaoGravaNemCriaVersao()
+        {
+            var orcamento = SalvoEEnviado();
+
+            Rodar(_temporario.Banco, form =>
+            {
+                form.HojeFalso = new DateTime(2026, 11, 19);
+                Assert.True(form.Salvar());
+                Assert.Null(form.UltimoAviso);
+            }, orcamento: orcamento);
+
+            var gravado = _orcamentos.ObterPorId(orcamento.Id);
+            Assert.Equal(1, gravado.Versao);
+            Assert.Equal(new DateTime(2026, 11, 2), gravado.Data);
+            Assert.NotNull(gravado.EnviadoEm);
+            Assert.Empty(_orcamentos.VersoesAntigas(orcamento.Id));
+        }
+
         [Fact]
         public void DuplicarUsaOHojeDoRelogioEEsqueceADataManual()
         {

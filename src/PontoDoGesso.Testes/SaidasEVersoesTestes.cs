@@ -117,5 +117,27 @@ namespace PontoDoGesso.Testes
             _orcamentos.SalvarSaidas(gravado);
             Assert.Single(_orcamentos.Buscar(new FiltroHistorico { Saidas = SaidasHistorico.TudoSaiu }, hoje));
         }
+
+        [Fact]
+        public void ExcluirApagaOrcamentoEVersoes()
+        {
+            var orcamento = Novo();
+            _orcamentos.MarcarEnviado(orcamento);
+            _orcamentos.Salvar(_orcamentos.ObterPorId(orcamento.Id));
+            Assert.Single(_orcamentos.VersoesAntigas(orcamento.Id));
+
+            _orcamentos.Excluir(orcamento.Id);
+
+            Assert.Null(_orcamentos.ObterPorId(orcamento.Id));
+            Assert.Empty(_orcamentos.VersoesAntigas(orcamento.Id));
+        }
+
+        [Fact]
+        public void DataDaVersaoNovaEhHojeSalvoSeMudadaAMao()
+        {
+            var hoje = new DateTime(2026, 11, 19);
+            Assert.Equal(hoje, DataOrcamento.NovaVersao(false, new DateTime(2026, 11, 2), hoje));
+            Assert.Equal(new DateTime(2026, 11, 10), DataOrcamento.NovaVersao(true, new DateTime(2026, 11, 10), hoje));
+        }
     }
 }

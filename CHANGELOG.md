@@ -4,6 +4,14 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 
 ## [Não lançado]
 
+## [1.0.1] - 2026-12-05
+
+### Corrigido
+- Versão nova de orçamento já enviado passa a ter a data de hoje (a menos que a data tenha sido alterada à mão); o aviso informa "com data de hoje". A versão antiga mantém a data dela.
+- Salvar (Ctrl+S) orçamento já salvo sem nenhuma alteração não grava nada nem cria versão idêntica.
+- O app abre uma vez só por usuário: a segunda execução traz a janela aberta para a frente.
+- Excluir orçamento apaga orçamento e versões numa única transação.
+
 ## [1.0.0] - 2026-11-28
 
 Primeira versão estável, em uso na loja desde 18/11/2026.

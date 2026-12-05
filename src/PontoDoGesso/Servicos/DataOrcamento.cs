@@ -15,5 +15,9 @@ namespace PontoDoGesso.Servicos
         /// <param name="hoje">Dia de hoje no relógio do Windows.</param>
         public static DateTime Atual(bool salvo, bool alteradaAMao, DateTime dataNaTela, DateTime hoje) =>
             salvo || alteradaAMao ? dataNaTela.Date : hoje.Date;
+
+        /// <summary>Data da versão nova (orçamento já enviado e alterado): hoje, a menos que a data tenha sido mudada à mão nesta edição.</summary>
+        public static DateTime NovaVersao(bool alteradaAMao, DateTime dataNaTela, DateTime hoje) =>
+            alteradaAMao ? dataNaTela.Date : hoje.Date;
     }
 }

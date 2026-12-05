@@ -24,6 +24,29 @@ namespace PontoDoGesso
             if (args.Length > 0 && args[0] == Autoteste.Argumento)
                 return Autoteste.Executar(args.Length > 1 ? args[1] : null);
 
+            // Uma instância só por usuário: a segunda traz a janela aberta para a frente e sai
+            var nome = InstanciaUnica.NomeDoUsuarioAtual();
+            var instancia = InstanciaUnica.TentarAdquirir(nome, TimeSpan.Zero);
+            if (instancia == null)
+            {
+                if (InstanciaUnica.TrazerOutraParaFrente())
+                    return 0;
+
+                // Sem janela: a outra está fechando (ex.: atualização); espera um pouco antes de desistir
+                instancia = InstanciaUnica.TentarAdquirir(nome, TimeSpan.FromSeconds(10));
+                if (instancia == null)
+                {
+                    InstanciaUnica.TrazerOutraParaFrente();
+                    return 0;
+                }
+            }
+
+            using (instancia)
+                return Abrir();
+        }
+
+        private static int Abrir()
+        {
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
             Application.ThreadException += (s, e) => TratarErro(e.Exception);
             AppDomain.CurrentDomain.UnhandledException += (s, e) => TratarErro(e.ExceptionObject as Exception);

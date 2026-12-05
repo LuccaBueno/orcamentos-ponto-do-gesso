@@ -298,9 +298,11 @@ namespace PontoDoGesso.Dados
         public void Excluir(long id)
         {
             using (var conexao = _banco.Abrir())
+            using (var transacao = conexao.BeginTransaction())
             {
-                conexao.Execute("DELETE FROM versoes_orcamento WHERE orcamento_id = @id", new { id });
-                conexao.Execute("DELETE FROM orcamentos WHERE id = @id", new { id });
+                conexao.Execute("DELETE FROM versoes_orcamento WHERE orcamento_id = @id", new { id }, transacao);
+                conexao.Execute("DELETE FROM orcamentos WHERE id = @id", new { id }, transacao);
+                transacao.Commit();
             }
         }
 

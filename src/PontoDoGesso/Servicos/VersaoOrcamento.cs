@@ -13,7 +13,8 @@ namespace PontoDoGesso.Servicos
 
         public static bool CriaNovaVersao(Orcamento orcamento) => CriaNovaVersao(orcamento.Id != 0, orcamento.EnviadoEm != null);
 
-        public static string AvisoNovaVersao(Orcamento orcamento) =>
-            "Este orçamento já foi enviado; as alterações viram a versão " + Orcamento.NumeroComVersao(orcamento.Numero, orcamento.Versao + 1) + ".";
+        public static string AvisoNovaVersao(Orcamento orcamento, bool dataDeHoje = false) =>
+            "Este orçamento já foi enviado; as alterações viram a versão " + Orcamento.NumeroComVersao(orcamento.Numero, orcamento.Versao + 1) +
+            (dataDeHoje ? ", com data de hoje." : ".");
     }
 }

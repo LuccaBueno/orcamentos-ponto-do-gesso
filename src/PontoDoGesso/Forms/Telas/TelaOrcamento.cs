@@ -1485,6 +1485,10 @@ namespace PontoDoGesso.Forms
             if (_somenteLeitura || !ConfirmarEdicaoDaLista())
                 return false;
 
+            // Já salvo e sem nenhuma alteração: não grava nada (nem cria versão idêntica)
+            if (_orcamento.Id != 0 && !Alterado)
+                return true;
+
             AtualizarData();
 
             // Item digitado na barra e não adicionado: entra agora (ou mostra o que falta)
@@ -1569,7 +1573,13 @@ namespace PontoDoGesso.Forms
             // Já enviado: as alterações viram a próxima versão (a enviada fica guardada)
             orcamento.EnviadoEm = orcamento.Id == 0 ? null : _orcamentos.ObterPorId(orcamento.Id)?.EnviadoEm;
             if (VersaoOrcamento.CriaNovaVersao(orcamento))
-                Avisar(VersaoOrcamento.AvisoNovaVersao(orcamento));
+            {
+                // A versão nova leva a data de hoje (a antiga guardada mantém a dela), salvo data escolhida à mão
+                orcamento.Data = DataOrcamento.NovaVersao(_dataManual, _data.Value, Hoje);
+                if (orcamento.Data != _data.Value.Date)
+                    DefinirData(orcamento.Data);
+                Avisar(VersaoOrcamento.AvisoNovaVersao(orcamento, !_dataManual));
+            }
 
             try
             {
